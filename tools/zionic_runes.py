@@ -52,6 +52,38 @@ def _eye_arc(sign):
     return _arc(0, c, r, -a0, -180 + a0)
 
 
+def _octagon(r):
+    return _closed(*[(r * math.cos(math.radians(22.5 + 45 * k)), r * math.sin(math.radians(22.5 + 45 * k)))
+                     for k in range(8)])
+
+
+def _sgar_om():
+    lines = [_octagon(0.56), _octagon(0.36)]
+    for k in range(4):
+        a = 45 + 90 * k
+        base, tip = _rot(0.56, 0, a), _rot(0.95, 0, a)
+        lines.append([base, tip])
+        for s in (28, -28):
+            hx, hy = _rot(-0.24, 0, a + s)
+            lines.append([tip, (tip[0] + hx, tip[1] + hy)])
+    return lines
+
+
+def _aet_vorr():
+    lines = []
+    for sign in (1, -1):                       # left gear opens to the right, right gear to the left
+        c0 = 180 if sign > 0 else 0
+        lines.append(_arc(0, 0, 0.62, c0 - 55, c0 + 55, 10))
+        teeth = []
+        for k in range(5):
+            a = c0 - 48 + 24 * k
+            teeth += [_rot(0.62, 0, a - 6), _rot(0.88, 0, a - 6), _rot(0.88, 0, a + 6), _rot(0.62, 0, a + 6)]
+        lines.append(teeth)
+    lines.append(_closed((0, 0.4), (0.09, 0.09), (0.4, 0), (0.09, -0.09), (0, -0.4), (-0.09, -0.09), (-0.4, 0),
+                         (-0.09, 0.09)))
+    return lines
+
+
 # name -> (polylines, dots (x, y, r)); r is scaled by the frame's sx
 GLYPHS = {
     # ---- Proto-Zio (A Centelha Contida)
@@ -91,12 +123,28 @@ GLYPHS = {
                   _arc(0, 0, 0.92, 15, 85), _arc(0, 0, 0.92, 195, 265)], []),
     # O Eco Térmico: eye slashed by a diagonal blade, ring in the centre
     "ERO-SYK": ([_eye_arc(1), _eye_arc(-1), _arc(0, 0, 0.2, 0, 360, 16), [(-0.72, -0.66), (0.72, 0.66)]], []),
+    # ---- Sgardios Zionic (O Universo Selado), design/runas/sgardios/
+    # O Horizonte de Eventos: double octagon, four diagonal arrows leaving it, four points on the axes
+    "SGAR-OM": (_sgar_om(), [(0.0, 0.8, 0.1), (0.8, 0.0, 0.1), (0.0, -0.8, 0.1), (-0.8, 0.0, 0.1)]),
+    # A Teia Cósmica: axis threaded through three stacked diamonds, nodes on the axis and at the sides
+    "ZIO-NETH": ([[(0, 0.86), (0, -0.86)], _closed((0, 0.78), (0.36, 0.38), (0, -0.02), (-0.36, 0.38)),
+                  _closed((0, 0.42), (0.5, -0.04), (0, -0.5), (-0.5, -0.04)),
+                  _closed((0, 0.06), (0.36, -0.36), (0, -0.78), (-0.36, -0.36))],
+                 [(0, 0.86, 0.11), (-0.5, -0.04, 0.1), (0.5, -0.04, 0.1), (0, -0.86, 0.11)]),
+    # O Berço e o Túmulo: two half gears facing each other, four-pointed star between them
+    "AET-VORR": (_aet_vorr(), []),
+    # O Selo Absoluto: capped axis with a diamond seal and a forked foot, between two brackets
+    "KAEL-ZIONIC": ([[(-0.2, 0.86), (0.2, 0.86)], [(0, 0.86), (0, 0.3)], _closed((0, 0.3), (0.3, 0), (0, -0.3), (-0.3, 0)),
+                     [(0, -0.3), (0, -0.56)], [(-0.24, -0.86), (0, -0.56), (0.24, -0.86)],
+                     [(-0.48, 0.56), (-0.7, 0.56), (-0.7, -0.56), (-0.48, -0.56)],
+                     [(0.48, 0.56), (0.7, 0.56), (0.7, -0.56), (0.48, -0.56)]], []),
 }
 
 CHAINS = {
     "proto_zio": ("KHAR-VEK", "ZIN-TAL", "ORU-MIN"),
     "solaris": ("SOL-KYR", "AURE-VASH", "HELI-DRAK", "LUX-THAR"),
     "entropic": ("VEX-MOR", "KAOS-RYN", "NUL-VRAK", "ERO-SYK"),
+    "sgardian": ("SGAR-OM", "ZIO-NETH", "AET-VORR", "KAEL-ZIONIC"),
 }
 
 

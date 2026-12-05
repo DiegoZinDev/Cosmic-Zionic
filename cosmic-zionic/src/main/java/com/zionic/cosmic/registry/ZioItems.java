@@ -8,7 +8,6 @@ import com.zionic.cosmic.armor.ZioModularArmorItem;
 import com.zionic.cosmic.armor.ZioUpgradeModuleItem;
 import com.zionic.cosmic.item.HellAnnihilatorItem;
 import com.zionic.cosmic.item.HybridZioSwordItem;
-import com.zionic.cosmic.item.TieredZioSwordItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -88,9 +87,12 @@ public final class ZioItems {
         props -> props.sword(ZioToolMaterials.ENTROPIC, 3.0f, -2.0f).rarity(Rarity.RARE).fireResistant()
     );
 
-    public static final DeferredItem<TieredZioSwordItem> SGARDIAN_SWORD = ITEMS.registerItem(
+    public static final DeferredItem<HybridZioSwordItem> SGARDIAN_SWORD = ITEMS.registerItem(
         "sgardian_sword",
-        props -> new TieredZioSwordItem(ZioTier.SGARDIAN, props),
+        props -> new HybridZioSwordItem(ZioTier.SGARDIAN, "sgardian_sword",
+            List.of("hilt_group", "blade_core", "blade_void", "black_hole", "ring_amber", "ring_rose",
+                "guard_shard_l", "guard_shard_r", "grip_helix_a", "grip_helix_b", "pommel_orb",
+                "pommel_claws_l", "pommel_claws_r"), props),
         props -> props.sword(ZioToolMaterials.SGARDIAN, 3.0f, -1.8f).rarity(Rarity.EPIC).fireResistant()
     );
 

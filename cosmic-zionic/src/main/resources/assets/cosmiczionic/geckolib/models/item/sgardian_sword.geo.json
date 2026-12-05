@@ -1,0 +1,412 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.sgardian_sword",
+    "texture_width": 512,
+    "texture_height": 512,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 3.5,
+    "visible_bounds_offset": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "hilt_group",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.6,
+        -4.613,
+        -0.6
+       ],
+       "size": [
+        1.2,
+        5.985,
+        1.2
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -0.17,
+        1.112,
+        -0.17
+       ],
+       "size": [
+        0.34,
+        1.388,
+        0.34
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -0.46,
+        -5.487,
+        -0.46
+       ],
+       "size": [
+        0.92,
+        1.014,
+        0.92
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "blade_core",
+     "pivot": [
+      0.0,
+      5.12,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8.498,
+        3.477,
+        -0.5
+       ],
+       "size": [
+        16.996,
+        24.517,
+        1.0
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "hilt_group"
+    },
+    {
+     "name": "blade_void",
+     "pivot": [
+      0.0,
+      5.12,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7.484,
+        4.316,
+        -0.004
+       ],
+       "size": [
+        14.968,
+        21.466,
+        0.008
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "blade_core"
+    },
+    {
+     "name": "black_hole",
+     "pivot": [
+      0.0,
+      2.5,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.55,
+        1.5,
+        -1.512
+       ],
+       "size": [
+        3.1,
+        2.0,
+        3.025
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "hilt_group"
+    },
+    {
+     "name": "ring_amber",
+     "pivot": [
+      0.0,
+      2.5,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.7,
+        1.224,
+        -1.947
+       ],
+       "size": [
+        3.408,
+        2.552,
+        3.893
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "hilt_group"
+    },
+    {
+     "name": "ring_rose",
+     "pivot": [
+      0.0,
+      2.5,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.075,
+        0.867,
+        -2.379
+       ],
+       "size": [
+        4.151,
+        3.186,
+        4.758
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "hilt_group"
+    },
+    {
+     "name": "guard_shard_l",
+     "pivot": [
+      -4.1725,
+      1.2873,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -6.524,
+        0.097,
+        -0.26
+       ],
+       "size": [
+        4.206,
+        1.974,
+        0.52
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "hilt_group"
+    },
+    {
+     "name": "guard_shard_r",
+     "pivot": [
+      4.1725,
+      1.2873,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        2.318,
+        0.097,
+        -0.26
+       ],
+       "size": [
+        4.206,
+        1.974,
+        0.52
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "hilt_group"
+    },
+    {
+     "name": "grip_helix_a",
+     "pivot": [
+      0.0,
+      -1.6202,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.785,
+        -4.154,
+        -0.785
+       ],
+       "size": [
+        1.57,
+        5.068,
+        1.57
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "hilt_group"
+    },
+    {
+     "name": "grip_helix_b",
+     "pivot": [
+      0.0,
+      -1.6202,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.785,
+        -4.154,
+        -0.785
+       ],
+       "size": [
+        1.57,
+        5.068,
+        1.57
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "hilt_group"
+    },
+    {
+     "name": "pommel_orb",
+     "pivot": [
+      0.0,
+      -6.427,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.02,
+        -7.447,
+        -1.02
+       ],
+       "size": [
+        2.04,
+        2.04,
+        2.04
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "hilt_group"
+    },
+    {
+     "name": "pommel_claws_l",
+     "pivot": [
+      0.0,
+      -6.427,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -1.745,
+        -8.235,
+        -0.2
+       ],
+       "size": [
+        1.142,
+        3.521,
+        0.4
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "hilt_group"
+    },
+    {
+     "name": "pommel_claws_r",
+     "pivot": [
+      0.0,
+      -6.427,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0.603,
+        -8.235,
+        -0.2
+       ],
+       "size": [
+        1.142,
+        3.521,
+        0.4
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ],
+     "parent": "hilt_group"
+    },
+    {
+     "name": "tip_vfx",
+     "parent": "blade_core",
+     "pivot": [
+      0.0,
+      27.9936,
+      0.0
+     ]
+    }
+   ]
+  }
+ ]
+}

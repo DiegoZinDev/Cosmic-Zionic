@@ -14,7 +14,7 @@ for collection in bpy.data.collections:
     _, kind, tier = collection.name.split("_", 2)
     tier = tier.lower().replace("-", "_").replace("_zionic", "")
     name = tier if tier == "hell_annihilator" else tier + "_" + kind.lower()
-    if name in ("proto_zio_sword", "solaris_sword", "entropic_sword"):
+    if name in ("proto_zio_sword", "solaris_sword", "entropic_sword", "sgardian_sword"):
         continue  # hybrid GeckoLib item (docs/architecture/HYBRID_RENDERING.md): do not overwrite its JSON
     pivot = next(o for o in collection.objects if o.type == "EMPTY")
     sword = kind == "Sword"

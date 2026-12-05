@@ -1,11 +1,8 @@
 {
-  "loader": "neoforge:obj",
-  "model": "cosmiczionic:models/item/sgardian_sword.obj",
-  "automatic_culling": false,
   "textures": {
-    "particle": "cosmiczionic:item/sword_metal_palette",
-    "surface": "minecraft:block/white_concrete"
+    "particle": "cosmiczionic:item/sgardian_sword"
   },
+  "gui_light": "front",
   "display": {
     "gui": {
       "rotation": [
@@ -15,13 +12,13 @@
       ],
       "translation": [
         0,
-        -3,
+        -3.5,
         0
       ],
       "scale": [
-        0.52,
-        0.52,
-        0.52
+        0.42,
+        0.42,
+        0.42
       ]
     },
     "ground": {
@@ -36,9 +33,9 @@
         0
       ],
       "scale": [
-        0.45,
-        0.45,
-        0.45
+        0.36,
+        0.36,
+        0.36
       ]
     },
     "fixed": {
@@ -49,13 +46,13 @@
       ],
       "translation": [
         0,
-        -3,
+        -3.5,
         0
       ],
       "scale": [
-        0.55,
-        0.55,
-        0.55
+        0.45,
+        0.45,
+        0.45
       ]
     },
     "thirdperson_righthand": {
@@ -70,9 +67,9 @@
         0
       ],
       "scale": [
-        0.85,
-        0.85,
-        0.85
+        0.72,
+        0.72,
+        0.72
       ]
     },
     "firstperson_righthand": {
@@ -87,9 +84,9 @@
         -2
       ],
       "scale": [
-        0.8,
-        0.8,
-        0.8
+        0.62,
+        0.62,
+        0.62
       ]
     },
     "thirdperson_lefthand": {
@@ -104,9 +101,9 @@
         0
       ],
       "scale": [
-        0.85,
-        0.85,
-        0.85
+        0.72,
+        0.72,
+        0.72
       ]
     },
     "firstperson_lefthand": {
@@ -121,9 +118,9 @@
         -2
       ],
       "scale": [
-        0.8,
-        0.8,
-        0.8
+        0.62,
+        0.62,
+        0.62
       ]
     }
   }

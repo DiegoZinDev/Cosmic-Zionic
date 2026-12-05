@@ -1,6 +1,9 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "cosmiczionic:item/sgardian_sword"
+    "type": "minecraft:special",
+    "base": "cosmiczionic:item/sgardian_sword",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
   }
 }
