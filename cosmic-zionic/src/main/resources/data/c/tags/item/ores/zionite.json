@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "cosmiczionic:zionite_ore",
+    "cosmiczionic:deepslate_zionite_ore",
+    "cosmiczionic:end_zionite_ore",
+    "cosmiczionic:oversgard_zionite_ore"
+  ]
+}

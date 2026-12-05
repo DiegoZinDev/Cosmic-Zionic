@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "cosmiczionic:zionite_overworld",
+    "cosmiczionic:zionite_deepslate_buried"
+  ],
+  "step": "underground_ores"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cosmiczionic:sgardian_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "cosmiczionic:sgardian_ingot"
+  }
+}

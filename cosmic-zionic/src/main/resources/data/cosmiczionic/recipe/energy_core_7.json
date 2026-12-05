@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "A": "minecraft:obsidian",
+    "B": "#c:storage_blocks/entropic",
+    "C": "cosmiczionic:entropic_core"
+  },
+  "result": {
+    "id": "cosmiczionic:energy_core_7"
+  }
+}

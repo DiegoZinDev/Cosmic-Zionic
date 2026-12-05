@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C",
+    "S",
+    "O"
+  ],
+  "key": {
+    "C": "minecraft:end_crystal",
+    "S": "cosmiczionic:solaris_core",
+    "O": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "cosmiczionic:entropic_altar",
+    "count": 1
+  }
+}

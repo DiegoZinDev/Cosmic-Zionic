@@ -1,0 +1,53 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "cosmiczionic"
+version = "${version}"
+displayName = "Cosmic Zionic"
+authors = "ZioNic Team"
+description = '''
+Next-generation cosmic tech & boss progression mod for Minecraft 26.1.2: Proto-Zio, Solaris, Entropic, and Sgardian ZioNic tiers, Fusion Crafting, The Oversgard, Entropic Dragon, and Sgardios, The Cosmos Killer.
+'''
+
+[[dependencies.cosmiczionic]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.cosmiczionic]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.cosmiczionic]]
+modId = "zionicfx"
+type = "required"
+versionRange = "[0.1.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.cosmiczionic]]
+modId = "zioniccore"
+type = "required"
+versionRange = "[0.1.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.cosmiczionic]]
+modId = "geckolib"
+type = "required"
+versionRange = "[5.5.3,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"
+
+[[mixins]]
+config = "cosmiczionic.mixins.json"

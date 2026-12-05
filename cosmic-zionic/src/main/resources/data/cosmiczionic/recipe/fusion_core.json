@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "cosmiczionic:zionite_block",
+    "C": "cosmiczionic:proto_zio_core",
+    "O": "minecraft:crying_obsidian"
+  },
+  "pattern": [
+    "OCO",
+    "CBC",
+    "OCO"
+  ],
+  "result": {
+    "id": "cosmiczionic:fusion_core"
+  }
+}

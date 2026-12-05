@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.2,
+  "ingredient": "cosmiczionic:zionite_dust",
+  "result": {
+    "id": "cosmiczionic:zionite_ingot"
+  }
+}

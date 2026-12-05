@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "Z": "cosmiczionic:zionite_ingot",
+    "C": "cosmiczionic:proto_zio_core",
+    "N": "minecraft:netherite_sword"
+  },
+  "pattern": [
+    " Z ",
+    "ZCZ",
+    " N "
+  ],
+  "result": {
+    "id": "cosmiczionic:proto_zio_sword"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "cosmiczionic:entropic_ingot",
+    "C": "cosmiczionic:entropic_core",
+    "P": "cosmiczionic:solaris_fusion_injector",
+    "O": "minecraft:obsidian"
+  },
+  "pattern": [
+    "TCT",
+    "OPO",
+    "OOO"
+  ],
+  "result": {
+    "id": "cosmiczionic:entropic_fusion_injector"
+  }
+}

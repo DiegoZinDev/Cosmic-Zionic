@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "cosmiczionic:block/fusion_core_side",
+    "side": "cosmiczionic:block/fusion_core_side",
+    "top": "cosmiczionic:block/fusion_core_top",
+    "bottom": "cosmiczionic:block/fusion_bottom"
+  },
+  "elements": [
+    {
+      "from": [1, 0, 1],
+      "to": [15, 4, 15],
+      "faces": {
+        "down":  {"texture": "#bottom", "cullface": "down"},
+        "up":    {"texture": "#top"},
+        "north": {"texture": "#side"},
+        "south": {"texture": "#side"},
+        "west":  {"texture": "#side"},
+        "east":  {"texture": "#side"}
+      }
+    },
+    {
+      "from": [4, 4, 4],
+      "to": [12, 9, 12],
+      "faces": {
+        "north": {"texture": "#side"},
+        "south": {"texture": "#side"},
+        "west":  {"texture": "#side"},
+        "east":  {"texture": "#side"}
+      }
+    },
+    {
+      "from": [2, 9, 2],
+      "to": [14, 11, 14],
+      "faces": {
+        "down":  {"texture": "#bottom"},
+        "up":    {"texture": "#top"},
+        "north": {"texture": "#side"},
+        "south": {"texture": "#side"},
+        "west":  {"texture": "#side"},
+        "east":  {"texture": "#side"}
+      }
+    }
+  ]
+}

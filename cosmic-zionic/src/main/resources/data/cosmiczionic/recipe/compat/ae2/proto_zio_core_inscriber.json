@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "ae2:inscriber",
+  "mode": "press",
+  "ingredients": {
+    "top": "#c:storage_blocks/diamond",
+    "middle": "#c:storage_blocks/zionite",
+    "bottom": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "cosmiczionic:proto_zio_core",
+    "count": 2
+  }
+}

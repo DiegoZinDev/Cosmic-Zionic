@@ -1,0 +1,10 @@
+{
+  "type": "cosmiczionic:the_oversgard",
+  "generator": {
+    "type": "cosmiczionic:oversgard_isle",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "minecraft:the_end"
+    }
+  }
+}

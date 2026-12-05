@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "INI",
+    "CEC",
+    "INI"
+  ],
+  "key": {
+    "I": "cosmiczionic:entropic_ingot",
+    "C": "cosmiczionic:entropic_core",
+    "E": "minecraft:elytra",
+    "N": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "cosmiczionic:entropic_lightspeed_module",
+    "count": 1
+  }
+}

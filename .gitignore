@@ -1,0 +1,12 @@
+.gradle/
+.gradle-user/
+**/build/
+**/run/
+**/run-*/
+.idea/
+*.iml
+*.log
+out/
+__pycache__/
+*.blend1
+artifacts/

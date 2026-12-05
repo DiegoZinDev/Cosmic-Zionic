@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "A": "#c:storage_blocks/diamond",
+    "B": "#c:storage_blocks/zionite",
+    "C": "cosmiczionic:proto_zio_core"
+  },
+  "result": {
+    "id": "cosmiczionic:energy_core_2"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:storage_blocks/zionite",
+    "#c:storage_blocks/solaris",
+    "#c:storage_blocks/entropic",
+    "#c:storage_blocks/sgardian"
+  ]
+}

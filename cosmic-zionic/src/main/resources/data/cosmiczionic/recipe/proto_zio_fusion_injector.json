@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "minecraft:diamond",
+    "C": "cosmiczionic:proto_zio_core",
+    "P": "minecraft:iron_block",
+    "O": "minecraft:obsidian"
+  },
+  "pattern": [
+    "TCT",
+    "OPO",
+    "OOO"
+  ],
+  "result": {
+    "id": "cosmiczionic:proto_zio_fusion_injector"
+  }
+}

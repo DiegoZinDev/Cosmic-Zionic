@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SFS",
+    "FCF",
+    "SFS"
+  ],
+  "key": {
+    "S": "cosmiczionic:solaris_block",
+    "F": "cosmiczionic:fusion_core",
+    "C": "cosmiczionic:solaris_core"
+  },
+  "result": {
+    "id": "cosmiczionic:singularity_reactor_core",
+    "count": 1
+  }
+}

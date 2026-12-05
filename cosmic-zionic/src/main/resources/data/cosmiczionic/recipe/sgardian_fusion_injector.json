@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "cosmiczionic:sgardian_ingot",
+    "C": "cosmiczionic:sgardian_core",
+    "P": "cosmiczionic:entropic_fusion_injector",
+    "O": "minecraft:obsidian"
+  },
+  "pattern": [
+    "TCT",
+    "OPO",
+    "OOO"
+  ],
+  "result": {
+    "id": "cosmiczionic:sgardian_fusion_injector"
+  }
+}

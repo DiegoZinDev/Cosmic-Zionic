@@ -1,0 +1,1 @@
+{"type": "minecraft:function", "environment": "minecraft:default", "function": "zionic_tests:sprint3", "max_ticks": 300, "required": true, "setup_ticks": 1, "structure": "zionic_tests:empty"}

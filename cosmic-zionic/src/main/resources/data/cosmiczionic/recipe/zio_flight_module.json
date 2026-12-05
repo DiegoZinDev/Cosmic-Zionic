@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ECE",
+    "PIP",
+    "ECE"
+  ],
+  "key": {
+    "E": "cosmiczionic:solaris_core",
+    "P": "cosmiczionic:proto_zio_core",
+    "I": "minecraft:elytra",
+    "C": "cosmiczionic:solaris_ingot"
+  },
+  "result": {
+    "id": "cosmiczionic:zio_flight_module",
+    "count": 1
+  }
+}

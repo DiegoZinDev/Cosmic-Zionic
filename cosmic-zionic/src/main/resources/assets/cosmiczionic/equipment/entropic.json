@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "humanoid": [{ "texture": "cosmiczionic:entropic" }],
+    "humanoid_leggings": [{ "texture": "cosmiczionic:entropic" }]
+  }
+}

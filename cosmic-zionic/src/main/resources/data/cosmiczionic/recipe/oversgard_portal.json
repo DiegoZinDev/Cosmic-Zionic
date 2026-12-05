@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OEO",
+    "EKE",
+    "OEO"
+  ],
+  "key": {
+    "K": "cosmiczionic:oversgard_key",
+    "E": "cosmiczionic:entropic_block",
+    "O": "minecraft:crying_obsidian"
+  },
+  "result": {
+    "id": "cosmiczionic:oversgard_portal",
+    "count": 1
+  }
+}

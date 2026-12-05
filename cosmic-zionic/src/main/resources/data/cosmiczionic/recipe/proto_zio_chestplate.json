@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "Z Z",
+    "CHC",
+    "ZZZ"
+  ],
+  "key": {
+    "Z": "cosmiczionic:zionite_ingot",
+    "H": "minecraft:netherite_chestplate",
+    "C": "cosmiczionic:proto_zio_core"
+  },
+  "result": {
+    "id": "cosmiczionic:proto_zio_chestplate",
+    "count": 1
+  }
+}

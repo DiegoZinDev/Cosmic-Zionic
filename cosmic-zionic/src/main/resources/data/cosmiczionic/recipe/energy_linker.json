@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cosmiczionic:proto_zio_core",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "cosmiczionic:energy_linker"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ZZZ",
+    "ZCZ",
+    "ZZZ"
+  ],
+  "key": {
+    "Z": "cosmiczionic:zionite_block",
+    "C": "cosmiczionic:proto_zio_core"
+  },
+  "result": {
+    "id": "cosmiczionic:reactor_stabilizer",
+    "count": 1
+  }
+}

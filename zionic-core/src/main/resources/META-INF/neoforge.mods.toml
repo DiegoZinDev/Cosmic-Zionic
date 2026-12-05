@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "zioniccore"
+version = "${version}"
+displayName = "ZioNic Core Framework"
+authors = "ZioNic Team"
+description = '''
+Core 64-bit/BigInteger transactional energy, delta-synced BlockEntities, O(1) multiblock engine, Cataclysm-grade Boss FSM, and modular UI framework for ZioNic.
+'''
+
+[[dependencies.zioniccore]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.zioniccore]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.1,)"
+ordering = "NONE"
+side = "BOTH"

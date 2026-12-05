@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/zionite",
+    "#c:ingots/solaris",
+    "#c:ingots/entropic",
+    "#c:ingots/sgardian"
+  ]
+}

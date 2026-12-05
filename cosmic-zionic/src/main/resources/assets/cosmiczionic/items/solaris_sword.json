@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "cosmiczionic:item/solaris_sword",
+    "model": {
+      "type": "geckolib:geckolib"
+    }
+  }
+}

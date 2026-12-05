@@ -1,0 +1,84 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.solaris_sword.idle": {
+      "loop": true,
+      "animation_length": 5.0,
+      "bones": {
+        "guard_gem": {
+          "scale": {
+            "0.0": [
+              0.98,
+              0.98,
+              0.98
+            ],
+            "1.25": [
+              1.02,
+              1.02,
+              1.02
+            ],
+            "2.5": [
+              0.98,
+              0.98,
+              0.98
+            ],
+            "3.75": [
+              1.02,
+              1.02,
+              1.02
+            ],
+            "5.0": [
+              0.98,
+              0.98,
+              0.98
+            ]
+          }
+        },
+        "blade_core": {
+          "position": {
+            "0.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1.25": {
+              "vector": [
+                0,
+                0.15,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "2.5": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "3.75": {
+              "vector": [
+                0,
+                -0.15,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "5.0": {
+              "vector": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    }
+  }
+}

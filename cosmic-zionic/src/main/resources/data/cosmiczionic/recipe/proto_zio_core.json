@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Z": "cosmiczionic:zionite_ingot",
+    "D": "minecraft:diamond",
+    "O": "minecraft:obsidian"
+  },
+  "pattern": [
+    "ZOZ",
+    "ODO",
+    "ZOZ"
+  ],
+  "result": {
+    "id": "cosmiczionic:proto_zio_core"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "ZCZ",
+    " Z "
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "Z": "#c:ingots/zionite",
+    "C": "cosmiczionic:solaris_core"
+  },
+  "result": {
+    "id": "cosmiczionic:wireless_energy_crystal",
+    "count": 2
+  }
+}

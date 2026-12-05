@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cosmiczionic:entropic_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "cosmiczionic:entropic_ingot"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cosmiczionic:zionite_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "cosmiczionic:zionite_ingot"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ZCZ",
+    "CIC",
+    "ZCZ"
+  ],
+  "key": {
+    "Z": "cosmiczionic:zionite_ingot",
+    "C": "cosmiczionic:proto_zio_core",
+    "I": "minecraft:shield"
+  },
+  "result": {
+    "id": "cosmiczionic:zio_shield_module",
+    "count": 1
+  }
+}

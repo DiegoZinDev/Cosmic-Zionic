@@ -1,0 +1,40 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "zionicfx"
+version = "${version}"
+displayName = "ZioNic FX Engine"
+authors = "ZioNic Team"
+description = '''
+High-performance procedural 3D mesh, relativistic black hole, plasma beam, and cinematic camera engine for Minecraft 26.1.2 (100% Iris/Complementary Shader compatible).
+'''
+
+[[dependencies.zionicfx]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.zionicfx]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.zionicfx]]
+modId = "zioniccore"
+type = "required"
+versionRange = "[0.1.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.zionicfx]]
+modId = "geckolib"
+type = "required"
+versionRange = "[5.5.3,)"
+ordering = "AFTER"
+side = "BOTH"

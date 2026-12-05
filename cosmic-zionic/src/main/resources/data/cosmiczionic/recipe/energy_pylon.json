@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "ZCZ",
+    " Z "
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "Z": "#c:ingots/zionite",
+    "C": "cosmiczionic:proto_zio_core"
+  },
+  "result": {
+    "id": "cosmiczionic:energy_pylon",
+    "count": 2
+  }
+}
