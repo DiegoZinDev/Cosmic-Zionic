@@ -14,6 +14,7 @@ import sys
 
 import bmesh
 import bpy
+from mathutils import Vector
 from mathutils.geometry import tessellate_polygon
 
 _TOOLS = os.path.dirname(os.path.abspath(__file__))
@@ -28,7 +29,7 @@ COLLECTION = "sgardian_sword"
 BONES = L.MESH_BONES
 
 # zmat tags (per object)
-FRAME_FACE, FRAME_LIP, FRAME_EDGE = 1, 2, 3          # blade_core: facets, window lip wall, cutting edge wall
+FRAME_FACE, FRAME_LIP, FRAME_EDGE = 1, 2, 3            # blade_core: facets, lip wall, cutting edge wall
 VOID = 1                                             # blade_void
 GRIP, COLLAR, STEM, CAP = 1, 2, 3, 4                 # hilt_group
 SPHERE, DISK = 1, 2                                  # black_hole
@@ -88,7 +89,67 @@ def build_frame(col):
             else:
                 tag = FRAME_FACE
             b.face([a[j], c[j], c[jj], a[jj]], tag, True)
+    plates(b, band)
     return done(b, col, 14.0)
+
+
+def _model(v):
+    return v.co.x / U, v.co.z / U, -v.co.y / U
+
+
+def _interior(f):
+    """0 on the lip wall (f = 0) and on the cutting edge (f = 1), 1 on the facets between: those keep FRAME_PROFILE."""
+    return min(1.0, max(0.0, f / 0.10)) * min(1.0, max(0.0, (1.0 - f) / 0.20))
+
+
+def plates(b, band):
+    """Split the band into plates (sgardian_sword_layout.seams): three bisections per full seam make a shallow V groove
+    (the short notches are painted only, to stay under L.TRI_CEILING),
+    the tip cap becomes a gem point with a ridge on the axis and the plate between the two full seams stands a step
+    higher. Only interior facet vertices move (|z|), so outline, window and the lip and edge walls stay identical."""
+    bm = b.bm
+    centre = set()
+    for seam in L.seams()[:len(L.SEAM_FULL)]:
+        (xo, yo), (xl, yl), reach = seam
+        dx, dy = xl - xo, yl - yo
+        ln = math.hypot(dx, dy)
+        nx, ny = dy / ln, -dx / ln                        # normal toward the tip side
+        for side in (1, -1):
+            def near(f):
+                for v in f.verts:
+                    x, y, _ = _model(v)
+                    t = ((side * x - xo) * dx + (y - yo) * dy) / (ln * ln)
+                    d = abs((side * x - xo) * nx + (y - yo) * ny)
+                    if side * x < -1e-6 or d > 0.9 or not -0.6 < t < 1.6:
+                        return False
+                return True
+            for off in (-L.SEAM_HALF, 0.0, L.SEAM_HALF):
+                faces = [f for f in bm.faces if near(f)]
+                edges = {e for f in faces for e in f.edges}
+                verts = {v for f in faces for v in f.verts}
+                co = Vector((side * (xo + nx * off) * U, 0.0, (yo + ny * off) * U))
+                no = Vector((side * nx, 0.0, ny))
+                res = bmesh.ops.bisect_plane(bm, geom=faces + list(edges) + list(verts), dist=1e-6,
+                                             plane_co=co, plane_no=no)
+                if off == 0.0:
+                    centre.update(v for v in res["geom_cut"] if isinstance(v, bmesh.types.BMVert))
+    cap, upper = L.seams()[0], L.seams()[1]
+    outer = L.right_outer()[:L.N_BLADE + 1]
+    for v in bm.verts:
+        x, y, z = _model(v)
+        ax, f = abs(x), v[band]
+        w = _interior(f)
+        if w == 0.0 or z == 0.0:
+            continue
+        az = abs(z)
+        if v in centre:
+            az -= L.SEAM_DEPTH * w
+        elif L.seam_side(cap, ax, y) > 0:
+            xo = L._x_at(outer, min(y, L.TIP_Y - 1e-4)) or 1e-3
+            az += (L.tip_crest(ax, y, xo) - az) * w
+        elif L.seam_side(upper, ax, y) > 0:
+            az += L.PLATE_STEP * w
+        v.co.y = -math.copysign(az, z) * U
 
 
 # ------------------------------------------------------------------ blade_void: dark plate in the middle

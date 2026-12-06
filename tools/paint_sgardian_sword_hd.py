@@ -30,6 +30,7 @@ SIZE, SS = pz.SIZE, pz.SS
 WHITE, VIOLET_SHADOW, VIOLET_DEEP = hexc("#F8FAFC"), hexc("#8C7BB8"), hexc("#3A2466")
 MAGENTA, PURPLE, AMBER, CYAN = hexc("#D500F9"), hexc("#7B2CBF"), hexc("#FFB300"), hexc("#00E5FF")
 AMBER_CORE, VOID_DARK = hexc("#FFE7A3"), hexc("#0B0616")
+SEAM_DARK, OUTLINE, LIP_LINE = hexc("#2A1F45"), hexc("#2E2448"), hexc("#F4EAFF")
 LIGHT = np.array([0.30, 0.62, 0.72])
 LIGHT = LIGHT / np.linalg.norm(LIGHT)
 
@@ -179,15 +180,34 @@ def rune_distance(ax, y):
     return d
 
 
+def plates_and_seams(ax, y):
+    """(odd plate 0..1, seam line 0..1) on the band. The tone flips across every seam line; past a notch's painted
+    reach the flip fades out over the rest of the band, so only the notch reads as a cut."""
+    k = np.zeros(len(ax))
+    line = np.zeros(len(ax))
+    for seam in L.seams():
+        (xo, yo), (xl, yl), reach = seam
+        dx, dy = xl - xo, yl - yo
+        ln2 = dx * dx + dy * dy
+        tt = ((ax - xo) * dx + (y - yo) * dy) / ln2
+        side = (dy * (ax - xo) - dx * (y - yo)) / math.sqrt(ln2)
+        w = 0.012 + 0.8 * np.maximum(0.0, tt - reach)
+        k += smooth(-w, w, -side)
+        d = seg_distance(ax, y, [(xo, yo, xo + reach * dx, yo + reach * dy)])
+        line = np.maximum(line, 1.0 - smooth(0.014, 0.03, d))
+    return 0.5 - 0.5 * np.cos(np.pi * k), line
+
+
 # ------------------------------------------------------------------ shaders: (p, n, t, f) -> (rgb, glow)
 def shade_frame(p, n, t, f):
     sx = np.where(p[:, 0] < 0, -1.0, 1.0)
     sz = np.where(p[:, 2] < 0, -1.0, 1.0)
     nc = np.stack([n[:, 0] * sx, n[:, 1], n[:, 2] * sz], axis=-1)       # canonical: right half, front face
     # facet bands of FRAME_PROFILE: inner slope bright, outer slope lavender, crest and edge highlights (no dark lines)
-    band = np.where(f < 0.42, 1.0, np.where(f < 0.8, 0.84, 0.93))
+    f_crest, f_bevel = L.FRAME_PROFILE[2][0], L.FRAME_PROFILE[3][0]
+    band = np.where(f < f_crest, 1.0, np.where(f < f_bevel, 0.84, 0.93))
     col = metal(nc) * band[:, None] + np.outer(1 - band, VIOLET_SHADOW * 0.35)
-    crest = 1.0 - smooth(0.0, 0.025, np.abs(f - 0.42))
+    crest = 1.0 - smooth(0.0, 0.025, np.abs(f - f_crest))
     col = col * (1 - 0.6 * crest)[:, None] + np.outer(0.6 * crest, WHITE)
     glow = np.zeros(len(p))
     lip = np.where(t == S.FRAME_LIP, 1.0, 1.0 - smooth(0.08, 0.15, f))
@@ -195,9 +215,22 @@ def shade_frame(p, n, t, f):
     col = col * (1 - lip)[:, None] + np.outer(lip, MAGENTA * 0.85 + WHITE * 0.15)
     col += np.outer(halo, MAGENTA * 0.22)
     glow = np.maximum(glow, 0.95 * lip + 0.25 * halo)
-    edge = np.where(t == S.FRAME_EDGE, 1.0, smooth(0.94, 1.0, f))
-    col = col * (1 - 0.5 * edge)[:, None] + np.outer(0.5 * edge, WHITE)
+    # thin bright line on the facet right next to the magenta lip wall
+    lipline = (smooth(0.07, 0.09, f) * (1.0 - smooth(0.115, 0.14, f))) * (t == S.FRAME_FACE)
+    col = col * (1 - 0.8 * lipline)[:, None] + np.outer(0.8 * lipline, LIP_LINE)
+    ax = np.abs(p[:, 0])
     face = t == S.FRAME_FACE
+    # plates: alternate tone (a flat facet at another angle), dark seams and notches
+    odd, seam = plates_and_seams(ax, p[:, 1])
+    plate = odd * face * (1.0 - lip)
+    col = col * (1 - 0.12 * plate)[:, None] + np.outer(0.06 * plate, VIOLET_SHADOW)
+    # cutting-edge strip a little lighter, then a thin dark outline against the background
+    strip = smooth(f_bevel, f_bevel + 0.02, f) * (1.0 - smooth(0.955, 0.975, f)) * face
+    col = col * (1 - 0.25 * strip)[:, None] + np.outer(0.25 * strip, WHITE)
+    rim = np.maximum(np.where(t == S.FRAME_EDGE, 1.0, 0.0), smooth(0.965, 0.985, f))
+    col = col * (1 - 0.8 * rim)[:, None] + np.outer(0.8 * rim, OUTLINE)
+    seam = seam * (t != S.FRAME_LIP)
+    col = col * (1 - 0.85 * seam)[:, None] + np.outer(0.85 * seam, SEAM_DARK)
     d = rune_distance(np.abs(p[:, 0]), p[:, 1])
     core = (1.0 - smooth(L.RUNE_STROKE * 0.75, L.RUNE_STROKE, d)) * face
     groove = (smooth(L.RUNE_STROKE * 0.75, L.RUNE_STROKE, d) - smooth(L.RUNE_STROKE + L.RUNE_GROOVE * 0.4,

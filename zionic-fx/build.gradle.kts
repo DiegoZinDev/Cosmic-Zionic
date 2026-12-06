@@ -16,6 +16,15 @@ val entropicMotionRegression by tasks.registering(JavaExec::class) {
     enableAssertions = true
 }
 tasks.check { dependsOn(entropicMotionRegression) }
+val sgardianVfxRegression by tasks.registering(JavaExec::class) {
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("com.zionic.fx.client.render.SgardianVfxRegression")
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(25)) })
+    workingDir(rootProject.projectDir)
+    enableAssertions = true
+}
+tasks.check { dependsOn(sgardianVfxRegression) }
 tasks.test { failOnNoDiscoveredTests.set(false) }
 
 base {
@@ -31,6 +40,7 @@ dependencies {
 
 neoForge {
     version = neoforgeVersion
+    addModdingDependenciesTo(sourceSets.test.get())
 
     mods {
         create("zionicfx") {

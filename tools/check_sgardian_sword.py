@@ -15,6 +15,7 @@ import math
 import os
 import sys
 
+
 import check_proto_zio_sword as base
 import sgardian_sword_layout as L
 import zionic_runes
@@ -198,6 +199,77 @@ def check_cycle(errors, g, tracks):
     return worst
 
 
+def check_plates(errors, g):
+    """Ajuste 06/07: plates and seams (rivets removed in 07) without touching the window or the outline."""
+    core = g.get("blade_core", [])
+    if not core:
+        return
+    grid = {}
+    for x, y, z in core:
+        grid.setdefault((round(x, 2), round(y, 2)), []).append(abs(z))
+
+    def thick(x, y):
+        out = []
+        for dx in (-0.01, 0.0, 0.01):
+            for dy in (-0.01, 0.0, 0.01):
+                out += grid.get((round(x + dx, 2), round(y + dy, 2)), [])
+        return out
+    # outline and window: every contour point still carries the cutting edge / lip wall of FRAME_PROFILE
+    for loop, z in ((L.full_loop(L.right_outer()), L.FRAME_PROFILE[-1][1]),
+                    (L.full_loop(L.right_window()), L.FRAME_PROFILE[0][1])):
+        for x, y in loop:
+            if not any(abs(t - z) < 2e-3 for t in thick(x, y)):
+                errors.append(f"contour point ({x:.2f}, {y:.2f}) lost its |z| {z} (outline or window changed)")
+                break
+    # mirror symmetry in x (seams on both sides) and in z (both faces)
+    keys = {(round(x, 3), round(y, 3), round(z, 3)) for x, y, z in core}
+    for x, y, z in core:
+        for m in ((-x, y, z), (x, y, -z)):
+            if not any((round(m[0] + a, 3), round(m[1], 3), round(m[2] + c, 3)) in keys
+                       for a in (-0.001, 0.0, 0.001) for c in (-0.001, 0.0, 0.001)):
+                errors.append(f"blade_core not symmetric at ({x:.3f}, {y:.3f}, {z:.3f})")
+                return
+    # seams cross the band from the outer contour to the lip (or a third of it for notches), mirrored by construction
+    if len(L.seams()) != len(L.SEAM_FULL) + len(L.SEAM_NOTCH_Y):
+        errors.append("seam list does not match SEAM_FULL + SEAM_NOTCH_Y")
+    # ajuste 07: no rivets (no dome above the profile) and the thicker profile really reached the mesh
+    top = max(abs(z) for _, _, z in core)
+    ceiling = max(L.TIP_CREST + L.PLATE_STEP, max(z for _, z in L.FRAME_PROFILE) + L.PLATE_STEP) + 1e-3
+    if top > ceiling:
+        errors.append(f"blade_core reaches |z| {top:.3f} > {ceiling:.3f}: something stands above the facets (rivets?)")
+    crest = max(z for _, z in L.FRAME_PROFILE)
+    if crest < 0.8:
+        errors.append(f"FRAME_PROFILE crest {crest} under 0.8: the blade reads flat again (ajuste 07)")
+    # body only (the tip cap above the cap seam is thin on purpose since ajuste 08): the thickest vertex of every
+    # 0.5 u band of the blade, from the window bottom to the cap seam, still reaches the thick profile
+    body = [(y, abs(z)) for x, y, z in core
+            if L.WIN_BOTTOM[1] <= y and L.seam_side(L.seams()[0], abs(x), y) < -0.3]
+    y = L.WIN_BOTTOM[1]
+    while y < L.SEAM_FULL[0][1] - 0.5:
+        band_top = max((az for yy, az in body if y <= yy < y + 0.5), default=0.0)
+        if band_top < 0.45:
+            errors.append(f"blade_core thinner than 0.45 between y {y:.1f} and {y + 0.5:.1f} (ajuste 07 volume)")
+            break
+        y += 0.5
+    # ajuste 08: the tip cap tapers. No cap vertex above its ridge (or the lip wall), and near the vertex the
+    # thickness stays on the order of the cutting edge, well under the body crest.
+    cap = L.seams()[0]
+    lip = L.FRAME_PROFILE[0][1]
+    for x, y, z in core:
+        if L.seam_side(cap, abs(x), y) > 0.05:
+            limit = max(lip, L.tip_crest(0.0, y, 1.0)) + 2e-3
+            if abs(z) > limit:
+                errors.append(f"tip cap |z| {abs(z):.3f} > {limit:.3f} at ({x:.2f}, {y:.2f}): the point is thick again")
+                break
+    near = [abs(z) for x, y, z in core if y > L.TIP_Y - 0.6]
+    if not near or max(near) > 0.35 * crest:
+        errors.append(f"tip |z| {max(near, default=0):.3f} within 0.6 u of the vertex > {0.35 * crest:.3f} (ajuste 08)")
+    tris = base.read_obj(OBJ)[3]
+    total = sum(gr["tris"] for gr in tris.values())
+    if total > L.TRI_CEILING:
+        errors.append(f"{total} triangles > TRI_CEILING {L.TRI_CEILING} (zionic-fx vertex budget)")
+
+
 def check_runes(errors):
     frames = L.rune_frames()
     if len(frames) != 14 or sum(1 for _, f in frames if f[0] > 0) != 7:
@@ -224,6 +296,7 @@ def main():
     check_window(errors, g)
     tracks = check_animation(errors, bones)
     check_runes(errors)
+    check_plates(errors, g)
     if tracks and g:
         worst = check_cycle(errors, g, tracks)
         print(f"cycle: smallest gap {worst[0]:.3f} u ({worst[1]} / {worst[2]} at t = {worst[3]:.2f} s)")

@@ -140,11 +140,26 @@ def full_loop(right):
 
 # Cross-section of the frame along each rib, from the window lip (f = 0) to the cutting edge (f = 1):
 # (f, half thickness z). The lip wall and the edge wall are vertical; facets between them are flat (real chamfers).
-FRAME_PROFILE = ((0.0, 0.30), (0.10, 0.40), (0.42, 0.50), (0.80, 0.30), (1.0, 0.07))
+# Ajuste 07 ("lâmina planificada"): the crest went from |z| 0.50 to 0.84 and every chamfer is steeper (inner slope 30
+# degrees, outer bevel 45, edge bevel 58), so each facet catches light at its own angle. Same five keys, so the
+# triangle count is unchanged; the lip (f = 0, |z| 0.30) keeps the window's free depth for the universe layers.
+FRAME_PROFILE = ((0.0, 0.30), (0.10, 0.54), (0.40, 0.84), (0.78, 0.46), (1.0, 0.12))
 VOID_Z = 0.0                  # blade_void plane: middle of the thickness, double faced
 VOID_GAP = 0.004              # its two faces sit at +-VOID_GAP
 VOID_INSET = 0.02             # the void plane slides this far under the lip wall (no light leak at the border)
 FREE_DEPTH = (0.02, 0.28)     # free |z| range between blade_void and each face for the universe layers (VFX)
+
+# ------------------------------------------------------------------ flame margin (ajuste 07, zionic-fx SgardianFlame)
+# The flame touches the blade from outside and never covers the cutting edge: every flame vertex stays outside the
+# outer contour pushed FLAME_GAP outward (SgardianVfxRegression requires at least 0.02 at every instant).
+FLAME_GAP = 0.05
+
+
+def flame_edge():
+    """Blade edge and upper edge of the large arm (tip -> arm tip) pushed FLAME_GAP outward, right half."""
+    n = N_BLADE + N_ARM_UP + 1
+    edge = inset(full_loop(right_outer()), FLAME_GAP)[:n]     # the loop runs clockwise: +d moves outward
+    return [(0.0, edge[0][1])] + edge[1:]
 
 # ------------------------------------------------------------------ runes: 14 = 7 per side along the edge
 RUNE_ROWS_PX = (492, 434, 376, 318, 260, 202, 142)          # guard to tip (concept rune_contour)
@@ -177,6 +192,82 @@ def rune_frames():
         for side in (1, -1):
             out.append((name, (round(side * x, 4), round(y, 4), RUNE_HALF[0], RUNE_HALF[1])))
     return out
+
+
+# ------------------------------------------------------------------ plates and seams (ajuste 06)
+# Reference: Refs Design, Narrativo e Animações/design/sgardian/lamina_divisorias_2026-12-05.png. The frame band is
+# made of plates split by thin dark seams (ajuste 07 removed the gold rivets). Silhouette, window and FRAME_PROFILE at
+# the lip (f = 0) and the cutting edge (f = 1) do not change: only interior facet vertices move in |z|.
+# Seams of the right half (the left half is the mirror): (y on the outer contour, y on the window lip, reach).
+# reach 1 crosses the whole band; reach < 1 is a short notch from the outer contour that dies before the lip.
+# The first full seam closes the tip cap, the second separates the next plate; it runs at 45 degrees so it clears
+# the top rune (AET-VORR, y 22.67). Notches sit 0.63 above runes 2 to 6.
+SEAM_FULL = ((25.7, 24.2), (22.35, 21.45))
+SEAM_NOTCH_Y = (10.77, 13.26, 15.75, 18.24, 20.73)        # rune y + 0.63 (runes 2 to 6)
+SEAM_NOTCH_RISE = 0.15        # outer end of a notch sits this much higher than its inner end
+SEAM_NOTCH_REACH = 0.36       # painted fraction of the band (outer third); notches are texture only (see TRI_CEILING)
+SEAM_HALF = 0.025             # half width of the V groove (u)
+SEAM_DEPTH = 0.05             # groove depth below the facets (u)
+PLATE_STEP = 0.03             # plate between the two full seams stands this much higher (|z|) than its neighbours
+# Tip cap (ajuste 08, "essa ponta da espada está muito grossa"): a small ridge on the axis that tapers from the body
+# crest at the cap seam down to the cutting-edge thickness at the vertex. Only |z| changes: outline untouched.
+TIP_CREST = 0.84              # ridge |z| where the cap starts (lip end of the cap seam): same as the body crest
+TIP_POINT = 0.14              # ridge |z| at the vertex: order of the cutting edge (FRAME_PROFILE[-1], 0.12)
+TIP_TAPER = 1.3               # exponent of the taper along y (> 1 drops faster right after the seam: slim, sharp point)
+TIP_SLOPE = 0.8               # fraction of (ridge - edge) lost from the axis to the outer contour (inclined halves)
+
+
+def tip_crest(ax, y, xo):
+    """Target |z| of a tip-cap facet at (|x|, y); xo is the outer contour half width at y."""
+    y0 = SEAM_FULL[0][1]
+    s = min(1.0, max(0.0, (y - y0) / (TIP_Y - y0)))
+    ridge = TIP_POINT + (TIP_CREST - TIP_POINT) * (1.0 - s) ** TIP_TAPER
+    edge = FRAME_PROFILE[-1][1]
+    return edge + (ridge - edge) * (1.0 - TIP_SLOPE * min(1.0, ax / max(xo, 1e-3)))
+
+# Triangle ceiling of this mesh: zionic-fx SgardianVfxRegression requires 2 x base vertices + effects < 138 232 with
+# 4 OBJ vertices per triangle. Effects were 29 780 vertices after ajuste 06 (the rune quads are read from this mesh,
+# so they move with it): (138 231 - 29 780) / 8 = 13 556, kept at 13 550 for a small margin.
+# Measured costs: each full seam side (3 cuts) ~78 triangles, each notch side ~26, each rivet dome 24 per face.
+TRI_CEILING = 13550
+
+
+def _x_at(poly, y):
+    best = None
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:]):
+        if min(y0, y1) <= y <= max(y0, y1) and y0 != y1:
+            x = x0 + (x1 - x0) * (y - y0) / (y1 - y0)
+            best = x if best is None else min(best, x)
+    return best
+
+
+def _blade_contours():
+    return right_outer()[:N_BLADE + N_ARM_UP + 1], right_window()[:N_BLADE + N_ARM_UP + 1]
+
+
+def seams():
+    """Right-half seams: [(outer point, lip point, reach)] in model units. A notch's lip point is where its line would
+    reach the lip; only `reach` of it is painted (and only the cutting-edge strip is grooved in the mesh)."""
+    outer, window = _blade_contours()
+    out = [((_x_at(outer, yo), yo), (_x_at(window, yl), yl), 1.0) for yo, yl in SEAM_FULL]
+    for y in SEAM_NOTCH_Y:
+        yo, yl = y + SEAM_NOTCH_RISE * 0.5, y - SEAM_NOTCH_RISE * 0.5 / SEAM_NOTCH_REACH
+        out.append(((_x_at(outer, yo), yo), (_x_at(window, yl), yl), SEAM_NOTCH_REACH))
+    return out
+
+
+def seam_side(seam, ax, y):
+    """Signed distance of (|x|, y) to the seam's full line, positive on the tip side."""
+    (xo, yo), (xl, yl), _ = seam
+    dx, dy = xl - xo, yl - yo
+    # the outer point lies right of the lip point (dx < 0), so the left normal (-dy, dx) points down; flip it
+    return (dy * (ax - xo) - dx * (y - yo)) / math.hypot(dx, dy)
+
+
+def plate_index(ax, y):
+    """Plate of a band point: 0 = tip cap, then one more for every seam line (extended) above it."""
+    return sum(1 for s in seams() if seam_side(s, ax, y) < 0)
+
 
 
 # ------------------------------------------------------------------ hilt_group (grip, collars, junction, pommel cap)

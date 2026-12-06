@@ -10,6 +10,7 @@ import com.zionic.fx.client.render.BladeAura;
 import com.zionic.fx.client.render.BladeAuraLayer;
 import com.zionic.fx.client.render.SolarBladeLayer;
 import com.zionic.fx.client.render.EntropicBladeLayer;
+import com.zionic.fx.client.render.SgardianBladeLayer;
 import com.zionic.fx.client.render.ZionicHybridGeoLayer;
 import net.minecraft.resources.Identifier;
 
@@ -31,9 +32,11 @@ public class HybridZioSwordRenderer extends GeoItemRenderer<HybridZioSwordItem> 
         withRenderLayer(switch (id.getPath()) {
             case "solaris_sword" -> new SolarBladeLayer<>(this, config);
             case "entropic_sword" -> new EntropicBladeLayer<>(this, config);
+            case "sgardian_sword" -> new SgardianBladeLayer<>(this, config);
             default -> new ZionicHybridGeoLayer<>(this, config);
         });
         if (aura != null) withRenderLayer(new BladeAuraLayer<>(this, aura));
-        withRenderLayer(new BoneWorldTracker<>(this, id, "tip_vfx"));
+        if (!id.getPath().equals("sgardian_sword"))
+            withRenderLayer(new BoneWorldTracker<>(this, id, "tip_vfx"));
     }
 }
